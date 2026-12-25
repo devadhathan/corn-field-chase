@@ -1,0 +1,71 @@
+:root{--gold:#ecdfc6;--paper:#fffdf6;--edge:clamp(20px,5vw,88px);--display:400 4vw/1.25 'Times New Roman',serif}
+#load,#menu{background:linear-gradient(180deg,#08131dcc,#10192350 32%,transparent 55%,#05090eee 93%,#030609f2);color:var(--paper)}
+#load h1,#menu h1,#pause h2,#end h2,dialog h2{font:var(--display);letter-spacing:-.025em;text-transform:uppercase;text-shadow:0 5px 20px #0004}
+#load .bar i,#res,#again{background:var(--gold);color:#171512;border:none}
+#load h1{font-size:4vw}
+#menu{padding:0 var(--edge) max(5vh,24px)!important;gap:0;justify-content:space-between}
+#menu header,#tools{margin:0;position:absolute;top:max(22px,env(safe-area-inset-top));padding:0;left:var(--edge)!important;right:auto!important;overflow:visible;z-index:4}
+#tools{right:var(--edge)!important;left:auto!important;position:fixed}
+#settings,#help,#tools button{font-size:15px;background:#0b1114b8;border:1px solid #fff4;border-radius:6px;min-height:42px;display:flex;align-items:center;gap:10px;padding:0 16px}
+#tools button:hover,#help:hover{border-color:var(--gold);color:var(--gold)}
+#panel,dialog{background:#101717f7;color:var(--paper);border:1px solid #ffffff38;box-shadow:0 16px 50px #0008;border-radius:10px;padding:12px;overflow:auto;touch-action:pan-y}
+#panel{pointer-events:auto;position:absolute;right:0;top:50px;width:240px;max-height:calc(100dvh - 90px);display:grid;gap:5px}
+#panel button{background:none;border:none;text-align:left}
+dialog{width:min(440px,92vw);padding:26px;max-height:88dvh}
+dialog::backdrop{background:#040709ba;backdrop-filter:blur(5px)}
+dialog form{float:right}dialog h2{font-size:38px;color:var(--gold)}dialog details{margin-top:18px}dialog dt{color:var(--gold)}
+.mobile,.touch .touchless{display:none}.touch .mobile{display:block}
+#pause,#end{background:linear-gradient(90deg,#060b10df,#060b1040);backdrop-filter:blur(4px)}
+#pause h2,#end h2{font-size:clamp(44px,7vw,100px);color:var(--paper)}
+#mission{position:absolute;top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));text-shadow:0 1px 3px #000,0 0 7px #000a;padding:6px}
+#battery{margin-left:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+#mission.alert{color:#ffb09b}
+#subtitle:not(:empty){position:fixed;bottom:max(7vh,calc(env(safe-area-inset-bottom) + 18px));left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;width:max-content;max-width:90vw;text-align:center;padding:6px 15px;border-radius:5px;background:#07090bd6;color:white;text-shadow:0 2px 3px black;font:600 clamp(18px,2vw,29px)/1.35 Barlow,sans-serif}
+body:has(#gear:not([hidden])) #subtitle{bottom:90px}
+body:has(#pause:not([hidden])) #subtitle{display:none}
+#menu header,#tools{top:max(3.4vh,env(safe-area-inset-top))}
+#tools #settings,#help{font:500 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.2em;background:none;padding:0;border:none;text-shadow:0 1px 5px #0008;backdrop-filter:none;-webkit-backdrop-filter:none}
+#menu,#load{background-size:100% 100%,cover}
+#menu .hero{position:absolute;top:22%;left:0;right:0;transform:translateY(-50%);text-align:center}
+#menu .hero h1,#load h1{font:var(--display);letter-spacing:.48em;padding-left:.48em;text-shadow:0 2px 14px #131d2955}
+#menu .hero p{margin:2.6vh auto 0;max-width:none;font:500 clamp(13px,1.14vw,19px) Barlow,sans-serif;letter-spacing:.1em;text-shadow:0 1px 7px #141e26}
+#menu .select{margin:auto auto 0;width:min(100%,1100px)}
+#jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+#jobs button{display:block;position:relative;color:var(--paper);text-align:center;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:12px 0;text-shadow:0 2px 6px #0009;transition:transform .3s}
+#jobs button:after{content:'';position:absolute;left:50%;bottom:0;width:24px;height:1px;background:#fff9;transform:translateX(-50%);transition:width .3s}
+#jobs button:is(:hover,:focus-visible){transform:translateY(-4px)}
+#jobs button:is(:hover,:focus-visible):after{width:76%;background:white}
+#jobs span{color:#efe6d2;letter-spacing:.26em;font-size:11px;text-transform:uppercase}
+#jobs b{margin:7px 0;font:400 clamp(18px,1.85vw,31px) Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+#jobs small{font-size:14px;opacity:.82}
+#pause h2,#end h2{font-size:clamp(30px,4vw,75px);letter-spacing:.14em}
+#load{justify-items:center}#load .bar{width:180px;height:1px}#lt{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+@media(max-aspect-ratio:1/1){
+ #menu,#load{background-size:100% 100%,auto 100%}
+ #menu .hero h1,#load h1{font-size:5.8vw;letter-spacing:.26em;padding-left:.26em}
+ #menu .hero{top:26%}
+ #jobs{gap:0}#jobs b{font-size:clamp(12px,3.3vw,22px);letter-spacing:.05em}#jobs span{letter-spacing:.09em;font-size:10px}#jobs small{display:none}
+ #menu{padding-bottom:max(3vh,env(safe-area-inset-bottom))!important}
+}
+@media(max-height:560px){
+ #jobs small{display:none}#jobs b{font-size:16px;margin:4px 0}#jobs button{padding:5px 0}
+ #menu{padding-bottom:3vh!important}#tools,#menu header{top:6px}
+}
+@media(min-aspect-ratio:2/1){#menu,#load{background-position:center,center 68%}}
+
+/* Flight selection and pause controls */
+#pause>div,#end>div{display:flex;gap:22px;flex-wrap:wrap}
+#pause button,#end button{min-width:148px;min-height:52px;padding:0 24px}
+#pause,#end{gap:36px}
+#load{background:#101923}
+@media(max-width:620px){
+ #pause>div,#end>div{gap:18px;flex-direction:column;align-items:flex-start}#pause button,#end button{width:190px}
+}
+#mission,#power{display:flex;align-items:center;gap:10px}
+#power{margin-left:5px;padding-left:6px;font-size:11px}
+#power i{filter:drop-shadow(0 1px 2px #000b);display:block;position:relative;width:28px;height:13px;border:1px solid currentColor;padding:2px;border-radius:3px}
+#power i:after{content:'';position:absolute;right:-4px;top:3px;width:2px;height:5px;background:currentColor}
+#charge{height:100%;background:currentColor;display:block;transition:width .25s}
+#power.low,#power.low #battery{color:#ff916b}
+#battery{margin:0;min-width:4ch;letter-spacing:.04em}
+@media(max-width:480px){#mission{font-size:10px;letter-spacing:.06em;padding:9px;left:10px}#power{margin:0;padding-left:9px;font-size:10px}}
